@@ -1,60 +1,86 @@
-# App
+﻿# TodoApp
 
-This folder will contain the application built during the course.
+The project was generated using the [Clean.Architecture.Solution.Template](https://github.com/jasontaylordev/CleanArchitecture) version 11.0.0.
 
-## How to start
+## Prerequisites
 
-The app is scaffolded live during the course through a structured process:
+- The [.NET SDK](https://dotnet.microsoft.com/download) for `net10.0` (`global.json` sets the minimum version)
+- [Node.js](https://nodejs.org/) (LTS), if the solution includes an Angular or React client
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) or [Podman](https://podman.io/), if the solution uses SQL Server or PostgreSQL. Aspire runs the database in a container, for local development and the functional tests.
+- The [Aspire CLI](https://aspire.dev/get-started/install-cli/) (recommended)
 
-1. **Research** — use agents to research and validate the project idea
-2. **PRD** — generate a Product Requirements Document (`../docs/PRD.md`)
-3. **ADR** — generate Architecture Decision Records (`../docs/ADR/`) to choose the tech stack
-4. **Scaffold** — use the chosen boilerplate (`create-next-app`, AI SDK starter, Mastra, etc.)
-5. **Implement** — build features with agents using TDD
+Alternatively, open the solution in the included [Dev Container](#dev-container), which has everything installed.
 
-## Checklist
+## Build
 
-Use this checklist during scaffolding. Some items are provided by the boilerplate (e.g. `create-next-app` ships `tsconfig.json`, ESLint config). Others you add explicitly.
+Run `dotnet build` to build the solution.
 
-### Project setup
-- [ ] Choose framework (Next.js, Express+Vite, Mastra, other) — record in ADR
-- [ ] Initialize project (e.g. `npx create-next-app@latest` or equivalent)
-- [ ] TypeScript config (`tsconfig.json`)
-- [ ] Package manager chosen (npm / pnpm / bun)
+## Run
 
-### Code quality
-- [ ] ESLint config (`eslint.config.js`)
-- [ ] Prettier config (`.prettierrc`, `.prettierignore`)
-- [ ] `.editorconfig` (optional but recommended)
+To run the application:
 
-### Testing
-- [ ] Unit/integration test runner (Vitest / Jest)
-- [ ] E2E test runner (Playwright)
-- [ ] Test setup file (e.g. `test-setup.ts` with Testing Library matchers)
+Using the [Aspire CLI](https://aspire.dev/get-started/install-cli/) (recommended):
 
-### Environment
-- [ ] `.env.example` with required env vars (API keys, ports)
-- [ ] `.env` created locally (gitignored)
-- [ ] `.gitignore` (node_modules, .env, build output, etc.)
+```bash
+aspire run
+```
 
-### AI integration
-- [ ] Vercel AI SDK (`ai` package) or equivalent
-- [ ] API route / endpoint for chat
-- [ ] Model configuration (provider, model name, API key from env)
+Or using the .NET CLI:
 
-### Design
-- [ ] Design tokens (`../assets/design-tokens.json`)
-- [ ] Tailwind CSS or equivalent
-- [ ] Logo and favicon (`../assets/`)
-- [ ] Design system doc (`../docs/design-guidelines.md`)
+```bash
+dotnet run --project ./src/AppHost
+```
 
-### Documentation
-- [ ] PRD (`../docs/PRD.md`)
-- [ ] ADRs (`../docs/ADR/`)
-- [ ] AGENTS.md in `app/` with stack-specific rules
+The Aspire dashboard will open automatically, showing the application URLs and logs.
 
-## Notes
+## Code Styles & Formatting
 
-- Don't create config files manually if the boilerplate provides them — it leads to conflicts.
-- Let the agent research and recommend the right boilerplate based on the ADR decisions.
-- Keep this folder organized: separate routes, components, domain logic, and tests.
+The template includes [EditorConfig](https://editorconfig.org/) support to help maintain consistent coding styles for multiple developers working on the same project across various editors and IDEs. The **.editorconfig** file defines the coding styles applicable to this solution.
+
+## Code Scaffolding
+
+The template includes support to scaffold new commands and queries.
+
+Start in the `./src/Application/` folder.
+
+Create a new command:
+
+```
+dotnet new ca-usecase --name CreateTodoList --feature-name TodoLists --usecase-type command --return-type int
+```
+
+Create a new query:
+
+```
+dotnet new ca-usecase -n GetTodos -fn TodoLists -ut query -rt TodosVm
+```
+
+If you encounter the error *"No templates or subcommands found matching: 'ca-usecase'."*, install the template and try again:
+
+```bash
+dotnet new install Clean.Architecture.Solution.Template::11.0.0
+```
+
+## Test
+
+The solution contains unit, integration, and functional tests.
+
+To run the tests:
+```bash
+dotnet test
+```
+
+## Dev Container
+
+The `.devcontainer` folder configures a [Dev Container](https://containers.dev/) with the .NET SDK, the Aspire CLI, Docker and (for Angular or React solutions) Node.js. In VS Code, install the Dev Containers extension and select **Reopen in Container**, or open the repository in GitHub Codespaces. See [.devcontainer/README.md](.devcontainer/README.md) for details, including the certificate warning you may see in your browser.
+
+## Deploy
+
+To deploy the solution to Azure, see the [deployment guide](https://cleanarchitecture.jasontaylor.dev/docs/getting-started/deployment/).
+
+## Architectural Decisions
+
+Key design decisions are documented as [Architecture Decision Records](docs/decisions/).
+
+## Help
+To learn more about the template go to the [project website](https://cleanarchitecture.jasontaylor.dev). Here you can find additional guidance, request new features, report a bug, and discuss the template with other users.
