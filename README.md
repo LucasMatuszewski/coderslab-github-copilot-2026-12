@@ -70,10 +70,10 @@ git switch -c feat/my-workshop
 ```
 
 ```powershell
-code .
+code app
 ```
 
-Każde polecenie znajduje się w osobnym bloku, ponieważ Windows PowerShell 5.1 nie obsługuje operatora `&&`, a długie wklejane polecenia łatwo uszkodzić. Otwórz główny katalog repozytorium w VS Code i potwierdź zaufanie do folderu. Jeśli korzystasz opcjonalnie z Copilot CLI, uruchamiaj go również z katalogu głównego repozytorium. Zanim przekażesz agentowi jakiekolwiek dane lub klucze, przeczytaj sekcję [Zasady bezpieczeństwa i granice](#zasady-bezpieczeństwa-i-granice).
+Każde polecenie znajduje się w osobnym bloku, ponieważ Windows PowerShell 5.1 nie obsługuje operatora `&&`, a długie wklejane polecenia łatwo uszkodzić. Na ćwiczeniach otwieraj w VS Code sam folder `app/` (`code app` albo **File > Open Folder**) i potwierdź zaufanie do folderu: wtedy `app/` jest dla Copilota osobnym repozytorium bez instrukcji dla agentów, tak jak wiele repozytoriów w Twoim zespole. Jeśli korzystasz opcjonalnie z Copilot CLI, uruchamiaj go z folderu `app/`. Zanim przekażesz agentowi jakiekolwiek dane lub klucze, przeczytaj sekcję [Zasady bezpieczeństwa i granice](#zasady-bezpieczeństwa-i-granice).
 
 ## Biblioteka materiałów dodatkowych
 
