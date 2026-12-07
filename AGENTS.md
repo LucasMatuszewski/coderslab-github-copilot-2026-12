@@ -2,25 +2,31 @@
 
 ## Project
 
-This is a **course project** for the "Zaawansowana praca z GitHub Copilot" training organized by Coders Lab, 4 godziny (7 grudnia 2026), remote on cloud VMs. The primary taught agent is OpenAI Codex CLI, with Claude Code and GitHub Copilot as covered alternatives. The group selects the actual application and change. Greenfield work starts from the empty scaffold and defines the product live; legacy work uses a separate clone of the original application. Its domain, stack and architecture come from the real task and inspected sources, not historical course examples: research → application or feature PRD → ADR → implementation with agents.
+This is a **course project** for the "Zaawansowana praca z GitHub Copilot" workshop organized by Coders Lab, 4 hours (7 December 2026, 13:00-17:00 Europe/Warsaw, break 15:00-15:15), remote. The primary taught tool is **GitHub Copilot** (in VS Code, with Copilot CLI optional); bonus materials in `course-materials/` also cover Claude Code, OpenAI Codex CLI and other agents for later use.
 
-This is only the **base starting repository** for the course; concrete decisions are made live with the group.
+`app/` contains the existing exercise solution **`TodoApp`**: a .NET 10 + Angular 22 + SQLite Clean Architecture application (generated from `jasontaylordev/CleanArchitecture`, MIT, template 11.0.0; solution `app/TodoApp.slnx`) with its `app/AGENTS.md` intentionally removed so participants practise preparing an undocumented repository for agents. Do not pre-create `app/AGENTS.md` unless the user asks for it during an exercise.
 
-Chat in Polish unless the user asks for another language. Repository documentation uses English unless another project language is agreed. The trainer chooses the teaching language separately. This is a greenfield scaffold, not an agreed product specification. For a legacy-led course, keep materials separate and work in the original application clone; adapt these instructions to its actual stack and verification commands.
+Building and running `app/` is optional (all workshop exercises also work with only VS Code + Copilot Chat). Optional build and test commands:
+- `dotnet build app/TodoApp.slnx`
+- `dotnet test app/tests/Application.UnitTests`
+- `cd app/src/Web/ClientApp && npm ci && npm run build` (on Windows PowerShell 5.1 run `Set-Location app/src/Web/ClientApp`, `npm ci`, and `npm run build` as separate commands)
+
+Chat in Polish unless the user asks for another language. Repository documentation uses English unless another project language is agreed. The trainer chooses the teaching language separately.
 
 **Course chat publication exception:** when the trainer publishes reviewed meeting chat archives or summaries (for example Zoom chats in `course-materials/zoom-summary-chat-history/`), they are authorized. They are prepared with the trainer's `zoom-notes` privacy workflow: private messages are excluded and only cleared text and images enter Git. Participant abbreviations are pseudonymisation, not anonymity. This exception covers only those archives; it does not authorize publishing other participant data, and application code, tests and exercises stay synthetic-only.
 
-**Key docs** (created during the course — load only when in doubt):
-- `docs/PRD.md` — product requirements and acceptance criteria
-- `docs/ADR/` — Architecture Decision Records
-- `docs/design-guidelines.md` — design system and tokens
+**Key docs** (load only when in doubt):
+- `app/README.md` and `app/TodoApp.slnx` - exercise solution overview and project structure
+- `docs/PRD.md` - product requirements and acceptance criteria (if created during an exercise or post-course work)
+- `docs/ADR/` - Architecture Decision Records (if created; template ADRs also live in `app/docs/decisions/`)
+- `docs/design-guidelines.md` - design system and tokens (if created)
 
 ---
 
 ## Repository Layout
 
 ```
-app/                 Application built during the course (start: empty scaffold)
+app/                 Existing TodoApp exercise solution (.NET 10, Angular 22, SQLite, Clean Architecture; no app/AGENTS.md)
 assets/              Design tokens, logo, favicon
   example-images/    Real device photos: upload fixtures for E2E tests and manual QA
   legal-docs/        Returns policy and warranty claim process: context for the app's LLM prompts
@@ -48,7 +54,7 @@ course-materials/    Notes, scripts, examples, research
 5. Use the project's selected package manager and the actual shell (PowerShell on Windows course machines). Inspect `package.json` or the build descriptor before choosing commands. Do not scaffold a finished application before the PRD and ADR exercise.
 
 ### Looking up tool and library facts
-1. For CLI syntax (`gh`, `glab`, `codex`, build tools), run the tool's built-in help first: `<tool> --help` or `<tool> <command> --help`.
+1. For CLI syntax (`gh`, `glab`, `copilot`, `dotnet`, build tools), run the tool's built-in help first: `<tool> --help` or `<tool> <command> --help`.
 2. For library and framework APIs, use current documentation through Context7 (`resolve-library-id`, then `query-docs`) and match it to the installed package version in the lockfile; major versions differ.
 3. Search the web last, and prefer the vendor's official pages.
 
@@ -99,7 +105,7 @@ Verify only the scope relevant to your change. If the change affects runtime beh
 **Env Vars:** See `.env.example` (OPENROUTER_API_KEY required)
 
 ### Sub-agents
-- Prefer ad hoc subagents for one-off work. Reuse a named role only after checking its model and permissions; add a short custom definition (for example under `.codex/agents/`) only for a recurring need. The starting repository has no active custom roles.
+- Prefer ad hoc subagents for one-off work. Reuse a named role only after checking its model and permissions; add a short custom definition (for example under `.github/agents/`) only for a recurring need. The starting repository has no active custom roles.
 - Delegate bounded tasks with explicit dependencies and disjoint file ownership. The coordinating agent reviews diffs and verification evidence before committing.
 
 ### Commit Rules
