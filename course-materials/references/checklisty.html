@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent checklists - harness, greenfield, brownfield | DevPowers</title>
+<meta name="description" content="Practical checklists for what goes where in an agent's configuration - Claude Code and OpenCode - plus starting in new and legacy projects. Progress is saved locally in the browser.">
+<style>
+:root {
+  --bg:#1a1b26;
+  --bg2:#24283b;
+  --bg3:#2f3549;
+  --text:#c0caf5;
+  --heading:#e6ecff;
+  --accent:#e0af68;
+  --accent2:#7aa2f7;
+  --accent3:#9ece6a;
+  --muted:#7d84a8;
+  --danger:#f7768e;
+  --code-bg:#16161e;
+  --code-text:#a9b1d6;
+  --line:rgba(125,132,168,.18);
+  --soft2:rgba(122,162,247,.12);
+  --soft3:rgba(158,206,106,.12);
+  --softA:rgba(224,175,104,.12);
+  --shadow:0 10px 34px rgba(0,0,0,.40);
+}
+body.light {
+  --bg:#ffffff;
+  --bg2:#f1f5f9;
+  --bg3:#e2e8f0;
+  --text:#1e293b;
+  --heading:#0f172a;
+  --accent:#d97706;
+  --accent2:#2563eb;
+  --accent3:#059669;
+  --muted:#64748b;
+  --danger:#dc2626;
+  --code-bg:#1e293b;
+  --code-text:#e2e8f0;
+  --line:rgba(100,116,139,.25);
+  --shadow:0 10px 34px rgba(0,0,0,.10);
+}
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(122,162,247,.10), transparent 60%),
+    linear-gradient(180deg, #131320, #1a1b26 40%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 15px;
+}
+body.light {
+  background: #ffffff;
+  background-attachment: fixed;
+}
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+h1, h2, h3 { color: var(--heading); line-height: 1.25; }
+h1 { font-size: 2rem; margin: 0 0 12px; }
+h2 { font-size: 1.35rem; margin: 0 0 10px; }
+h3 { font-size: 1.1rem; margin: 16px 0 6px; }
+p { margin: 0 0 12px; }
+hr { border: none; border-top: 1px solid var(--line); margin: 22px 0; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+.hero {
+  position: relative;
+  padding: 52px 0 36px;
+  background: linear-gradient(120deg, #16161e 0%, #1a1b26 45%, #24283b 100%);
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -8%;
+  top: -18%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(187,154,247,.16) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+body.light .hero {
+  background: linear-gradient(120deg, #e2e8f0, #f8fafc);
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--softA);
+  color: var(--accent);
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+}
+.hero h1 { font-size: 1.95rem; font-weight: 700; }
+.glow {
+  background: linear-gradient(90deg, var(--accent2), var(--accent3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+.hero .intro {
+  max-width: 780px;
+  font-size: 1.02rem;
+  margin: 6px 0 14px;
+  color: var(--text);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.chip {
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+}
+body.light .topbar { background: #fff; }
+.topbar .inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar .title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  white-space: nowrap;
+  color: var(--heading);
+  margin-right: 4px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease;
+  white-space: nowrap;
+}
+.tab-btn:hover { border-color: var(--accent2); }
+.tab-btn.active {
+  background: var(--accent2);
+  color: #fff;
+  border-color: var(--accent2);
+}
+.progress-badge {
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg3);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.tab-btn.active .progress-badge {
+  background: rgba(255,255,255,.28);
+  color: #fff;
+}
+.theme-btn {
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+  min-width: 34px;
+  text-align: center;
+}
+.theme-btn:hover { border-color: var(--accent); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+.toc {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 12px;
+  margin: 0 0 18px;
+  font-size: 0.87rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+}
+.toc a {
+  color: var(--muted);
+  padding: 2px 0;
+}
+.toc a:hover { color: var(--text); text-decoration: none; }
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+.card h2 { margin-top: 2px; }
+.card > p:last-child, .card > ul:last-child { margin-bottom: 0; }
+ul.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 6px;
+}
+li.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 5px 0;
+}
+li.task label {
+  display: flex;
+  gap: 9px;
+  cursor: pointer;
+  width: 100%;
+  align-items: flex-start;
+}
+li.task input[type="checkbox"] {
+  accent-color: var(--accent2);
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+li.task span { flex: 1; }
+li.task.done span {
+  text-decoration: line-through;
+  opacity: 0.62;
+}
+ul.plain-list {
+  padding-left: 19px;
+  margin: 8px 0;
+}
+ul.plain-list li { margin: 3px 0; }
+.antipatterns { padding-left: 4px; }
+.antipattern {
+  border-left: 3px solid var(--danger);
+  padding-left: 12px;
+  margin: 7px 0 7px -3px;
+  list-style: decimal;
+}
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 12px 0;
+}
+table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--bg3);
+  color: var(--heading);
+  font-weight: 600;
+  white-space: nowrap;
+}
+td code { font-size: 0.82em; padding: 1px 4px; }
+.reset-btn {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  color: var(--text);
+  cursor: pointer;
+}
+.reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.section-head h2 { flex: 1; min-width: 0; }
+.footer {
+  text-align: center;
+  padding: 34px 16px 48px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.footer a { color: var(--muted); }
+.footer a:hover { color: var(--text); }
+@media (max-width: 620px) {
+  .hero { padding: 36px 0 26px; }
+  .hero h1 { font-size: 1.6rem; }
+  .topbar .inner { gap: 8px; }
+  .tab-btn { padding: 5px 10px; font-size: 0.86rem; }
+  .card { padding: 16px 15px; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-btn, .reset-btn, li.task span { transition: none !important; }
+}
+@media print {
+  .topbar, .theme-btn, .reset-btn { display: none !important; }
+  .tab-pane { display: block !important; page-break-inside: avoid; }
+  .hero { background: #fff !important; color: #111; padding-top: 10px; padding-bottom: 16px; }
+  .hero::after { display: none; }
+  .card {
+    box-shadow: none;
+    border: 1px solid #bbb;
+    background: #fff;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    break-inside: avoid;
+  }
+  body, .hero h1, h2, h3 { color: #111; }
+  li.task input[type="checkbox"] { display: none; }
+  li.task::before {
+    content: "☐ ";
+    font-family: Consolas, Monaco, "Courier New", monospace;
+    font-size: 1.05em;
+    margin-right: 2px;
+    display: inline-block;
+    width: 1.1em;
+  }
+  li.task.done::before { content: "☑ "; }
+  li.task.done span { text-decoration: line-through; opacity: .55; }
+  .toc { display: none; }
+  .table-wrap { border-color: #aaa; }
+  a { color: #111; }
+  .chip { border-color: #aaa; background: #f8f8f8; color: #333; }
+  .progress-badge { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Course materials - AI for developers</div>
+    <h1>Agent checklists: <span class="glow">harness, greenfield, brownfield</span></h1>
+    <p class="intro">Practical "what goes where" checklists for an agent's configuration - Claude Code and OpenCode - plus how to start in new and legacy projects.</p>
+    <div class="meta">
+      <span class="chip">Claude Code + OpenCode</span>
+      <span class="chip">MD version in the course repo</span>
+      <span class="chip">progress saved locally in the browser</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topbar">
+  <div class="wrap">
+    <div class="inner">
+      <div class="title">Agent checklists</div>
+      <div class="tabs">
+        <button class="tab-btn" data-tab="harness" aria-controls="pane-harness">
+          Harness <span class="progress-badge" data-for="harness">0/0</span>
+        </button>
+        <button class="tab-btn" data-tab="greenfield" aria-controls="pane-greenfield">
+          Greenfield <span class="progress-badge" data-for="greenfield">0/0</span>
+        </button>
+        <button class="tab-btn" data-tab="brownfield" aria-controls="pane-brownfield">
+          Brownfield <span class="progress-badge" data-for="brownfield">0/0</span>
+        </button>
+      </div>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme" title="Toggle dark/light (key d)">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- HARNESS -->
+<section id="pane-harness" class="tab-pane" data-tab="harness">
+  <div class="section-head">
+    <h2 style="margin-bottom:4px;">Harness Checklist - what goes where in an agent's configuration</h2>
+    <button class="reset-btn" data-reset="harness" title="Clear the checkmarks of this checklist">Reset</button>
+  </div>
+  <nav class="toc" aria-label="Harness table of contents">
+    <a href="#harness-model">The mental model: two axes</a>
+    <a href="#harness-1">1) AGENTS.md / CLAUDE.md</a>
+    <a href="#harness-2">2) Rules / Settings / Permissions</a>
+    <a href="#harness-3">3) Skills (SKILL.md)</a>
+    <a href="#harness-4">4) Sub-Agents</a>
+    <a href="#harness-5">5) Hooks</a>
+    <a href="#harness-6">6) Memory</a>
+    <a href="#harness-7">7) PRD + ADR + Design Guidelines</a>
+    <a href="#harness-8">8) Plan</a>
+    <a href="#harness-9">9) MCP</a>
+    <a href="#harness-10">10) OpenCode - the map of equivalents</a>
+    <a href="#harness-decision-table">The decision table (a cheat sheet)</a>
+    <a href="#harness-antipatterns">Top 8 antipatterns</a>
+    <a href="#harness-minimal">The minimal starter set</a>
+  </nav>
+
+  <div class="card">
+    <p>A practical guide: AGENTS.md vs Skills vs Sub-Agents vs Rules vs Memory vs MCP vs PRD/ADR vs Plan. For teams working with Claude Code, OpenCode, Codex, Gemini CLI and other agents following the AGENTS.md / SKILL.md conventions. OpenCode equivalents (including self-hosted models): sections 9 and 10.</p>
+    <hr>
+    <h2 id="harness-model">The mental model: two axes</h2>
+    <p>Every piece of information for an agent has its place, determined by two axes:</p>
+    <ol>
+      <li><strong>Durability</strong> - how long does the information stay true? (one session -> one PR -> one feature -> the whole repo -> the whole organization)</li>
+      <li><strong>Scope</strong> - who and what does it concern? (one file -> one module -> one repo -> many repos -> a person's preferences)</li>
+    </ol>
+    <p><strong>The governing rule:</strong> <strong>an agent's context is expensive and volatile</strong>. Everything you put into the context "permanently" (AGENTS.md, rules) the agent reads in EVERY session - you pay for it with the model's attention. Everything that loads on demand (skills, PRD, ADR, a plan) costs something only when it is needed.</p>
+    <p>A quick test: <em>"Will this information still be true in a month, and is it needed in most sessions?"</em></p>
+    <ul class="plain-list">
+      <li>YES -> AGENTS.md / rules.</li>
+      <li>True in a month, but rarely needed -> a skill, PRD/ADR or docs.</li>
+      <li>Not true in a month (concerns one task) -> a plan, a PR description, a task.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-1">1) AGENTS.md / CLAUDE.md - the repo's permanent constitution</h2>
+    <p><strong>What it is:</strong> a file in the repo root (and optionally in subdirectories), loaded automatically into the context at the start of every session. AGENTS.md is a cross-agent convention (Claude Code, Codex, Gemini, Cursor and others); CLAUDE.md can simply point to AGENTS.md with one <code>@AGENTS.md</code> import.</p>
+    <p><strong>What to put here (checklist):</strong></p>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="harness-agents-0"><span>Commands: build, test, lint, typecheck (exact, with the package manager)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-agents-1"><span>Code conventions: language, style, directory structure, naming</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-agents-2"><span>Environment constraints: OS, versions, what not to run (e.g. the dev server)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-agents-3"><span>Security boundaries: what not to read (secrets), what not to touch (prod)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-agents-4"><span>The definition of "done": what must pass before the agent calls the work finished</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-agents-5"><span>Pointers to deeper documentation ("architecture: docs/ARCHITECTURE.md")</span></label></li>
+    </ul>
+    <p><strong>What NOT to put here:</strong></p>
+    <ul class="plain-list">
+      <li>Secrets and tokens (never; the agent can paste them into answers or logs)</li>
+      <li>One-off task plans (those go into the plan / PR description)</li>
+      <li>Long architecture descriptions (link to docs/, not the content)</li>
+      <li>Tool-specific instructions in a shared file (cross-model delegation, personal preferences -> to ~/.claude/CLAUDE.md)</li>
+    </ul>
+    <p><strong>Nesting:</strong> keep the main AGENTS.md SHORT and universal; put module details in nested AGENTS.md files in subdirectories (e.g. <code>frontend/AGENTS.md</code> with component conventions). The agent reads a nested file only when it works in that directory - that is natural "lazy loading".</p>
+    <p><strong>Antipattern:</strong> an AGENTS.md of 500+ lines. The model loses track of the middle of a long file, and you pay context in every session. Over ~150 lines is the signal that some content should become a skill, a nested file or docs.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-2">2) Rules / Settings / Permissions - hard boundaries</h2>
+    <p><strong>What it is:</strong> the tool's deterministic configuration (in Claude Code: <code>settings.json</code> + permissions; in Cursor: <code>.cursor/rules</code>). The difference vs AGENTS.md: the model can ignore or misread markdown instructions; permissions are enforced by the harness itself - always.</p>
+    <p><strong>What to put here (checklist):</strong></p>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="harness-rules-0"><span>An allowlist of safe commands (fewer consent questions = faster work)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-rules-1"><span>A denylist: production CLIs, destructive commands, directories with secrets</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-rules-2"><span>Hooks (see point 5) and session environment variables</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-rules-3"><span>The team's default model / mode choice (<code>settings.json</code> in the repo)</span></label></li>
+    </ul>
+    <p><strong>The rule:</strong> if breaking a rule is costly (data deletion, a secret leak, a prod deploy), do NOT trust a markdown instruction - enforce it with permissions/hooks. Markdown is a request, settings are the law.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-3">3) Skills (SKILL.md) - repeatable procedures on demand</h2>
+    <p><strong>What it is:</strong> a directory with a SKILL.md file (+ optional scripts and assets), describing a procedure. Loaded into the context ONLY when it matches the task or when the user invokes it explicitly (<code>/name</code>). The convention works across many tools (Claude Code, OpenCode, Codex, Gemini). The old "commands" in Claude Code were merged into skills; in OpenCode custom commands are still a separate, simpler thing (prompt templates) - see section 10.</p>
+    <p><strong>What to put here (checklist):</strong></p>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="harness-skills-0"><span>Procedures repeated across many sessions/repos ("how we do a security review")</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-skills-1"><span>A multi-step workflow with tools ("release: version, changelog, tag")</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-skills-2"><span>Domain knowledge needed rarely, but then in full (e.g. the format of company documents, compliance checklists)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-skills-3"><span>Helper scripts next to SKILL.md, so the agent does not write them from scratch</span></label></li>
+    </ul>
+    <p><strong>What NOT to put here:</strong> knowledge needed in every session (that is AGENTS.md), the details of one feature (that is a plan/PRD).</p>
+    <p><strong>The signal it is time for a skill:</strong> the third time you explain the same thing to the agent in a prompt, or you finish a session you would like to be able to repeat. "Turn this session into a skill" is a legitimate way to close a good session.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-4">4) Sub-Agents - roles with their own context</h2>
+    <p><strong>What it is:</strong> definitions of helper agents (e.g. <code>.claude/agents/*.md</code>) with their own system prompt, tools and limited permissions. The main agent delegates tasks to them; they come back with a report, and their "dirty" context (files read, logs) does NOT pollute the main context.</p>
+    <p><strong>What to put here (checklist):</strong></p>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="harness-sub-0"><span>Roles with a clear input/output contract: reviewer, QA, researcher</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-sub-1"><span>Tasks that read many files but where you only need the conclusions</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-sub-2"><span>Parallel, independent work (each agent a different area!)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-sub-3"><span>Role restrictions: reviewer without edit rights, researcher without Bash</span></label></li>
+    </ul>
+    <p><strong>What NOT to do:</strong></p>
+    <ul class="plain-list">
+      <li>Create a worktree only when agents must change the same files in parallel, e.g. for different tasks in the same code. Otherwise split tasks by files or folders, tell the agents about the parallel work and record a dependency plan; merge shared changes sequentially.</li>
+      <li>Record a rule in <code>AGENTS.md</code>: the agent does not create worktrees by default. Separate dependency installs consume disk and CPU, and agents often forget to clean them up.</li>
+      <li>Only one coordinator changes Git state (branch, index and commits); the other agents edit their assigned files. A worktree does not remove conflicts when the same files change - resolve them at merge time.</li>
+      <li>Do not delegate tasks that need the full conversation context (a sub-agent does not have it - it only gets what you write in the assignment)</li>
+    </ul>
+    <p><strong>The rule:</strong> a sub-agent = "hire a consultant, read the report". If you need dialogue and shared memory - stay in one session.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-5">5) Hooks - deterministic quality gates</h2>
+    <p><strong>What it is:</strong> commands run automatically by the harness on lifecycle events (before/after an edit, before a commit, on stop). Unlike a "remember to lint" instruction - a hook ALWAYS runs.</p>
+    <p><strong>What to put here (checklist):</strong></p>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="harness-hooks-0"><span>Format + lint after every file edit</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-hooks-1"><span>Fast package tests before a commit</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-hooks-2"><span>Blocks: editing sensitive files, generated directories</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-hooks-3"><span>An automatic "is it really finished?" on the stop event</span></label></li>
+    </ul>
+    <p><strong>What NOT to put here:</strong> heavy analyses slowing down every action (a full build in a post-edit hook = pain). A hook must be fast or asynchronous.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-6">6) Memory - facts about the person and the way of working</h2>
+    <p><strong>What it is:</strong> the agent's persistent memory between sessions (in Claude Code: a memory directory + MEMORY.md), written by the agent itself or with the <code>#</code> shortcut.</p>
+    <p><strong>What to put here (checklist):</strong></p>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="harness-memory-0"><span>A person's preferences: package manager, answer style, working hours</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-memory-1"><span>Stable facts about the environment not visible in the repo</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-memory-2"><span>"Do this / don't do this" feedback with a justification</span></label></li>
+    </ul>
+    <p><strong>What NOT to put here:</strong> project decisions (those belong in the repo - ADRs!), things visible in the code or git history, secrets. Test: <em>"should a new team member also know this?"</em> If yes - it is not memory, it is AGENTS.md or docs in the repo.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-7">7) PRD + ADR + Design Guidelines - the memory of product and architecture</h2>
+    <p><strong>What it is:</strong> documents in the repo (<code>docs/</code>), read by the agent on demand. Written <strong>for people AND for agents</strong> - the same document serves the team as the source of truth and the agent as context. PRD: what we build and why (problem, user, scope, acceptance criteria). ADR: a short record of an architectural decision with the alternatives that were rejected. Design Guidelines: the design system - tokens (colors, typography, spacing), components, tone of voice - so the agent generates a consistent UI instead of a "variation on a theme" in every session.</p>
+    <p><strong>What to put here (checklist):</strong></p>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="harness-prd-0"><span>PRD: problem, persona, MVP scope, acceptance criteria, what is OUT of scope</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-prd-1"><span>ADR: context -> decision -> consequences -> rejected alternatives</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-prd-2"><span>One ADR = one decision (short; 1 page max)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-prd-3"><span>Design Guidelines: tokens + rules for using components (e.g. <code>docs/design-guidelines.md</code>); point the agent to it on every UI task</span></label></li>
+    </ul>
+    <p><strong>Why this is part of the harness:</strong> an agent in a new session does not remember WHY the code looks the way it does. Without an ADR it will "fix" your deliberate decision. The PRD stops scope creep: the agent itself checks whether a feature is in scope.</p>
+    <p><strong>What NOT to put here:</strong> tasks and TODOs (that is a plan/issues), implementation details that change over time (that is code and tests).</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-8">8) Plan - the map of one task</h2>
+    <p><strong>What it is:</strong> a plan for a concrete task: the order of steps, files to change, tests, checkpoints. In Claude Code: plan mode (the agent researches and proposes a plan first, and only edits after approval). It can also be a <code>plan.md</code> / todo file. Unlike PRD/ADR (for people and agents, durable) a plan is <strong>for agents only and one-shot</strong> - an exact breakdown of tasks for a single execution.</p>
+    <p><strong>What to put here (checklist):</strong></p>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="harness-plan-0"><span>Steps in order, with files and tests per step</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-plan-1"><span>Verification checkpoints ("after step 2: package X tests green")</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-plan-2"><span>Risks and decisions to confirm with a human</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-plan-3"><span>The end criterion ("done = tests + lint + the demo works")</span></label></li>
+    </ul>
+    <p><strong>Lifecycle:</strong> a plan LIVES SHORTLY. After execution: valuable decisions -> ADR, repo rule changes -> AGENTS.md, a repeatable procedure -> a skill, and the plan itself can be deleted. A plan that became "documentation" is debt.</p>
+    <p><strong>The rule:</strong> the bigger the task, the more a plan is worth. A 1-file change does not need a plan; refactoring 40 files without a plan is a gamble.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-9">9) MCP - external tools and data for the agent</h2>
+    <p><strong>What it is:</strong> Model Context Protocol - the standard for connecting external tools (Jira, a database, a browser, library documentation) as the agent's tools. An MCP server runs locally (stdio) or remotely (HTTP) and extends the agent's capabilities without writing your own integrations.</p>
+    <p><strong>Where to configure it:</strong></p>
+    <ul class="plain-list">
+      <li>Claude Code: <code>.mcp.json</code> in the repo root (team-wide, committed) or personal configuration (<code>claude mcp add</code>)</li>
+      <li>OpenCode: the <code>"mcp"</code> key in <code>opencode.json</code> (project or global)</li>
+    </ul>
+    <p><strong>What to put here (checklist):</strong></p>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="harness-mcp-0"><span>A documentation server (e.g. Context7) - current library docs on demand</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-mcp-1"><span>Company integrations: Jira/Confluence (Atlassian MCP), GitLab/Bitbucket</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-mcp-2"><span>Browser tools (Playwright MCP) - UI verification, E2E tests</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="harness-mcp-3"><span><code>"enabled": false</code> for heavy/rarely used servers - enabled on demand (example: the JetBrains MCP in <code>agent-configs/opencode/</code>)</span></label></li>
+    </ul>
+    <p><strong>What NOT to do:</strong></p>
+    <ul class="plain-list">
+      <li>Do not keep all servers enabled permanently: every MCP server injects its tool descriptions into the context of EVERY session (you pay like for a long AGENTS.md, and the model picks tools worse)</li>
+      <li>Do not put secrets directly in the configuration - use environment variables</li>
+      <li>Do not connect MCP servers from untrusted sources (tool descriptions are a prompt injection vector; the server also sees the data the agent passes it)</li>
+    </ul>
+    <p><strong>Schema differences</strong> (the same idea, different syntax):</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>Claude Code <code>.mcp.json</code></th><th>OpenCode <code>opencode.json</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>stdio server</td><td><code>"type": "stdio"</code>, <code>command</code> (string) + <code>args</code></td><td><code>"type": "local"</code>, <code>command</code> (array)</td></tr>
+          <tr><td>environment variables</td><td><code>"env"</code></td><td><code>"environment"</code></td></tr>
+          <tr><td>HTTP server</td><td><code>"type": "http"</code></td><td><code>"type": "remote"</code> + <code>"url"</code></td></tr>
+          <tr><td>disabling</td><td><code>"enabled": false</code></td><td><code>"enabled": false</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Examples with comments in this repo: <code>course-materials/agent-configs/opencode/opencode.jsonc</code> and <code>.mcp.json</code> in the root directory.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-10">10) OpenCode - the map of equivalents</h2>
+    <p>This whole document applies to OpenCode too (also with self-hosted models). Mainly the syntax and file locations differ:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Harness element</th><th>Claude Code</th><th>OpenCode</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Repo instructions</td><td><code>AGENTS.md</code> / <code>CLAUDE.md</code> (the <code>@AGENTS.md</code> import)</td><td><code>AGENTS.md</code> natively (it also reads <code>CLAUDE.md</code>); extra files via <code>"instructions"</code> in <code>opencode.json</code></td></tr>
+          <tr><td>Global personal instructions</td><td><code>~/.claude/CLAUDE.md</code></td><td><code>~/.config/opencode/AGENTS.md</code></td></tr>
+          <tr><td>Settings</td><td><code>.claude/settings.json</code></td><td><code>opencode.json</code> in the repo / <code>~/.config/opencode/opencode.json</code> (JSONC, order: global -> project)</td></tr>
+          <tr><td>Permissions</td><td><code>permissions</code> (allow/deny lists)</td><td><code>"permission"</code>: <code>edit</code> / <code>bash</code> / <code>webfetch</code> = <code>"allow"</code> / <code>"ask"</code> / <code>"deny"</code> (also per agent)</td></tr>
+          <tr><td>Skills</td><td><code>.claude/skills/</code> or <code>.agents/skills/</code></td><td><code>.opencode/skills/</code>; it ALSO reads <code>.claude/skills/</code> and <code>.agents/skills/</code> - the same skills work in both tools</td></tr>
+          <tr><td>Custom commands</td><td>merged into skills (<code>/name</code>)</td><td>a separate thing: <code>.opencode/commands/*.md</code> with frontmatter (<code>description</code>, <code>agent</code>, <code>model</code>) and a template (<code>$ARGUMENTS</code>, <code>$1..$n</code>, <code>@file</code>)</td></tr>
+          <tr><td>Sub-agents</td><td><code>.claude/agents/*.md</code></td><td><code>.opencode/agents/*.md</code>, frontmatter <code>mode: primary/subagent</code>; invoked as <code>@name</code> or automatically via the Task tool</td></tr>
+          <tr><td>Hooks</td><td><code>hooks</code> in <code>settings.json</code></td><td>plugins (custom tools, hooks, integrations)</td></tr>
+          <tr><td>Memory</td><td>a memory directory + MEMORY.md, the <code>#</code> shortcut</td><td>no automatic memory - record durable facts deliberately in <code>AGENTS.md</code></td></tr>
+          <tr><td>MCP</td><td><code>.mcp.json</code></td><td><code>"mcp"</code> in <code>opencode.json</code> (section 9)</td></tr>
+          <tr><td>Default model</td><td><code>settings.json</code> / <code>/model</code></td><td><code>"model": "&lt;provider&gt;/&lt;model-id&gt;"</code> + optionally <code>"small_model"</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Local / self-hosted models in OpenCode:</strong> the <code>"provider"</code> block with an OpenAI-compatible endpoint (Ollama, vLLM etc.) - a complete example with comments: <code>course-materials/agent-configs/opencode/opencode.jsonc</code>.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-decision-table">The decision table (a cheat sheet)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Information</th><th>Durability</th><th>Place</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>"We run tests with <code>pnpm test</code>"</td><td>permanent, whole repo</td><td>AGENTS.md</td></tr>
+          <tr><td>"Frontend: components follow pattern X"</td><td>permanent, one module</td><td><code>frontend/AGENTS.md</code></td></tr>
+          <tr><td>"Never touch prod CLI"</td><td>permanent, critical</td><td>permissions/rules (+ one sentence in AGENTS.md)</td></tr>
+          <tr><td>"How we do a security review"</td><td>permanent, many repos</td><td>a skill</td></tr>
+          <tr><td>"Review is done by a separate agent with no edit rights"</td><td>permanent, a role</td><td>a sub-agent</td></tr>
+          <tr><td>"Lint after every edit"</td><td>permanent, an automation</td><td>a hook</td></tr>
+          <tr><td>"I prefer pnpm, answer in English"</td><td>permanent, personal</td><td>memory / ~/.claude/CLAUDE.md</td></tr>
+          <tr><td>"The operator exports cases from a chosen month to CSV, without contact data"</td><td>changes with product requirements</td><td>PRD</td></tr>
+          <tr><td>"Money in decimal cents, not float"</td><td>a permanent decision</td><td>ADR</td></tr>
+          <tr><td>"Colors, typography, component rules"</td><td>permanent, the whole UI</td><td>Design Guidelines</td></tr>
+          <tr><td>"T1: the CSV contract and an empty-month test; T2: the endpoint (after T1); T3: the button (after T1); T4: the flow test (after T2 and T3)"</td><td>one task</td><td>plan / plan mode</td></tr>
+          <tr><td>"I reject suggestion X in this diff"</td><td>one PR</td><td>a PR comment</td></tr>
+          <tr><td>"Current documentation of library Y"</td><td>on demand</td><td>MCP (e.g. Context7)</td></tr>
+          <tr><td>"A prompt template with parameters"</td><td>permanent, repeatable</td><td>a skill or a custom command (Claude Code / OpenCode)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-antipatterns">Top 8 antipatterns</h2>
+    <ol class="antipatterns">
+      <li class="antipattern"><strong>Everything into AGENTS.md</strong> - 500 lines the model does not read attentively.</li>
+      <li class="antipattern"><strong>Secrets in instruction files</strong> - they end up in logs and answers.</li>
+      <li class="antipattern"><strong>A plan as documentation</strong> - a stale plan misleads later sessions.</li>
+      <li class="antipattern"><strong>Memory instead of ADRs</strong> - project decisions disappear from the repo.</li>
+      <li class="antipattern"><strong>A skill for everything</strong> - 40 skills with descriptions too similar; the agent picks the wrong one or none. A skill needs a sharp trigger.</li>
+      <li class="antipattern"><strong>A markdown instruction instead of permissions</strong> - "do not delete the database" must be a harness rule, not a request.</li>
+      <li class="antipattern"><strong>Sub-agents on shared files</strong> - create a worktree only when agents must change the same files in parallel, e.g. for different tasks in the same code. Otherwise split tasks by files or folders, tell the agents about the parallel work and record a dependency plan; merge shared changes sequentially.</li>
+      <li class="antipattern"><strong>All MCP servers enabled permanently</strong> - tool descriptions eat the context of every session; keep heavy servers at <code>"enabled": false</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 id="harness-minimal">The minimal starter set</h2>
+    <p><strong>Greenfield (a new project):</strong></p>
+    <ol>
+      <li>AGENTS.md (30-60 lines): commands, conventions, the definition of done</li>
+      <li>PRD (1-2 pages) + the first ADR (stack)</li>
+      <li>Permissions: an allowlist of project commands, a denylist of destructive ones</li>
+      <li>Plan mode for the first feature; afterwards - record the ADRs</li>
+      <li>A hook: lint/format after an edit</li>
+      <li>Add skills and sub-agents only once you see repetition</li>
+    </ol>
+    <p><strong>Brownfield (existing code):</strong></p>
+    <ol>
+      <li>An exploration session: the agent writes an AGENTS.md draft itself (you verify!)</li>
+      <li>Retro ADRs for 3-5 key decisions (from git log / a team interview)</li>
+      <li>Permissions from day 1 (old code = more surprises)</li>
+      <li>A researcher sub-agent to map modules before the first change</li>
+      <li>First changes exclusively via plan mode + small PRs</li>
+    </ol>
+    <p>Full step-by-step versions (with OpenCode equivalents): <a href="#greenfield">greenfield-checklist.md</a> and <a href="#brownfield">brownfield-checklist.md</a> in this directory.</p>
+  </div>
+</section>
+
+<!-- GREENFIELD -->
+<section id="pane-greenfield" class="tab-pane" data-tab="greenfield">
+  <div class="section-head">
+    <h2 style="margin-bottom:4px;">Greenfield Checklist - a new project with agents from day one</h2>
+    <button class="reset-btn" data-reset="greenfield" title="Clear the checkmarks of this checklist">Reset</button>
+  </div>
+  <nav class="toc" aria-label="Greenfield table of contents">
+    <a href="#greenfield-step-0">Step 0 - repo and skeleton</a>
+    <a href="#greenfield-step-1">Step 1 - PRD before any code exists</a>
+    <a href="#greenfield-step-2">Step 2 - the first ADRs</a>
+    <a href="#greenfield-step-3">Step 3 - AGENTS.md (the repo constitution, 30-60 lines)</a>
+    <a href="#greenfield-step-4">Step 4 - permissions from the start</a>
+    <a href="#greenfield-step-5">Step 5 - MCP only where needed</a>
+    <a href="#greenfield-step-6">Step 6 - the first feature via plan mode</a>
+    <a href="#greenfield-step-7">Step 7 - tests as the foundation</a>
+    <a href="#greenfield-step-8">Step 8 - automating quality gates</a>
+    <a href="#greenfield-step-9">Step 9 - skills and sub-agents only on repeat</a>
+    <a href="#greenfield-step-10">Step 10 - the rhythm of work</a>
+    <a href="#greenfield-minimal">Minimal first day (the "I have no time" version)</a>
+  </nav>
+
+  <div class="card">
+    <p>The order of steps when starting a new project where agents work in it from the beginning (Claude Code, OpenCode - with cloud or self-hosted models). The condensed version explaining "what goes where": <a href="#harness">harness-checklist.md</a>.</p>
+    <p>The rule: <strong>documents and boundaries first, code afterwards</strong>. Every hour put into PRD, ADR and AGENTS.md pays off in every subsequent agent session.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-0">Step 0 - repo and skeleton</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s0-0"><span><code>git init</code> + first commit (the agent needs a return point from the start)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s0-1"><span>README: one sentence on "what we build and for whom" (the agent reads it too)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s0-2"><span><code>.gitignore</code> + <code>.env.example</code> (secrets NEVER in the repo - the agent can paste file contents into answers and logs)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-1">Step 1 - PRD before any code exists</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s1-0"><span>The problem: whose problem we solve and how we know it exists</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s1-1"><span>Persona / target user</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s1-2"><span>MVP scope + an explicit "OUT of scope" list (this stops scope creep, including the kind an agent proposes)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s1-3"><span>Acceptance criteria - measurable, testable</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s1-4"><span>Save to <code>docs/PRD-....md</code>; generate it with the agent in interview mode (example prompts: <code>course-materials/Prompt examples/</code>)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-2">Step 2 - the first ADRs</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s2-0"><span>ADR-001: stack choice (context -> decision -> consequences -> rejected alternatives)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s2-1"><span>One ADR = one decision, 1 page max, in <code>docs/ADR/</code></span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s2-2"><span>Every major decision during the build = a new ADR (otherwise the next agent session will "fix" your deliberate choice)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-3">Step 3 - AGENTS.md (the repo constitution, 30-60 lines)</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s3-0"><span>Commands: build, test, lint, typecheck - exact, with the package manager</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s3-1"><span>Conventions: language, style, directory structure, naming</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s3-2"><span>The definition of "done": what must pass before the agent calls the work finished</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s3-3"><span>Boundaries: what not to read (secrets), what not to run (deploy)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s3-4"><span>Pointers to the PRD/ADR ("requirements: docs/PRD-....md")</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s3-5"><span>Claude Code: <code>CLAUDE.md</code> with one line, <code>@AGENTS.md</code></span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s3-6"><span>OpenCode: reads <code>AGENTS.md</code> natively (nothing more needed); extra files can be listed in <code>opencode.json</code> -> <code>"instructions"</code></span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s3-7"><span>Keep it short; module details later go into nested <code>AGENTS.md</code> files in subdirectories</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-4">Step 4 - permissions from the start</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s4-0"><span>An allowlist of the project's safe commands (test, lint, build) - fewer consent questions, faster work</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s4-1"><span>A denylist: destructive commands, production CLIs, directories with secrets</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s4-2"><span>Claude Code: <code>permissions</code> in <code>.claude/settings.json</code> (committed for the team)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s4-3"><span>OpenCode: <code>"permission"</code> in <code>opencode.json</code>, values <code>"allow"</code> / <code>"ask"</code> / <code>"deny"</code> for <code>edit</code>, <code>bash</code>, <code>webfetch</code> (also per agent)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s4-4"><span>The rule: a costly rule = permissions, not a sentence in markdown (markdown is a request, settings are the law)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-5">Step 5 - MCP only where needed</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s5-0"><span>A documentation server (e.g. Context7) - current docs of the chosen stack</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s5-1"><span>Playwright MCP if you build UI (the agent will verify the result in the browser itself)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s5-2"><span>Heavy/rare servers with <code>"enabled": false</code> - enabled on demand</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s5-3"><span>Claude Code: <code>.mcp.json</code> in the repo; OpenCode: <code>"mcp"</code> in <code>opencode.json</code> (the schemas differ in syntax - the table in harness-checklist, section 9; example: <code>course-materials/agent-configs/opencode/opencode.jsonc</code>)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-6">Step 6 - the first feature via plan mode</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s6-0"><span>The agent researches and proposes a plan first; edits only after approval</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s6-1"><span>The plan: steps with files and tests, verification checkpoints, an end criterion</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s6-2"><span>After completion: decisions -> ADR, new rules -> AGENTS.md, the plan itself can be deleted (a plan that became "documentation" is debt)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-7">Step 7 - tests as the foundation</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s7-0"><span>Test infrastructure in the first week, not "someday"</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s7-1"><span>TDD with an agent: the test before the implementation; the agent must confirm the new test first fails for the expected reason</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s7-2"><span>The definition of "done" in AGENTS.md refers to tests ("package tests green, lint without errors")</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-8">Step 8 - automating quality gates</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s8-0"><span>Lint/format automatically after every file edit</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s8-1"><span>Fast tests before a commit</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s8-2"><span>Claude Code: <code>hooks</code> in <code>settings.json</code>; OpenCode: plugins</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s8-3"><span>A hook must be fast - a full build in a post-edit hook is pain</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-9">Step 9 - skills and sub-agents only on repeat</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s9-0"><span>The third time you explain the same thing to the agent in a prompt -> time for a skill</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s9-1"><span>A good session you want to be able to repeat -> "turn this session into a skill"</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s9-2"><span>Skills: <code>.claude/skills/</code> or <code>.agents/skills/</code> - OpenCode reads both directories plus its own <code>.opencode/skills/</code> (one skill works in both tools)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s9-3"><span>OpenCode additionally: simple prompt templates as custom commands (<code>.opencode/commands/*.md</code>, variables <code>$ARGUMENTS</code>, <code>$1..$n</code>)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s9-4"><span>Sub-agents once roles crystallize: reviewer (no edit rights), researcher, QA - Claude Code: <code>.claude/agents/*.md</code>; OpenCode: <code>.opencode/agents/*.md</code> (<code>mode: subagent</code>, invoked as <code>@name</code>)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-step-10">Step 10 - the rhythm of work</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s10-0"><span>Small tasks, small PRs; one logical topic = one commit</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s10-1"><span>Commit only after verification (tests + lint + the application starts; tests passing != the application works)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s10-2"><span>New task = a fresh context/session; do not drag one conversation through three different topics</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="greenfield-s10-3"><span>Once a week, review AGENTS.md: has it grown past ~150 lines? Split out skills / nested files / docs</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="greenfield-minimal">Minimal first day (the "I have no time" version)</h2>
+    <ol>
+      <li>Step 0 + Step 3 (AGENTS.md, even 20 lines: commands + the definition of done)</li>
+      <li>Step 4 (permissions: a denylist of destructive commands)</li>
+      <li>Step 1 (PRD - one page is fine)</li>
+      <li>The first feature via plan mode (Step 6)</li>
+    </ol>
+    <p>The rest arrives naturally - just do not skip ADRs on important decisions.</p>
+  </div>
+</section>
+
+<!-- BROWNFIELD -->
+<section id="pane-brownfield" class="tab-pane" data-tab="brownfield">
+  <div class="section-head">
+    <h2 style="margin-bottom:4px;">Brownfield Checklist - introducing agents into an existing (legacy) project</h2>
+    <button class="reset-btn" data-reset="brownfield" title="Clear the checkmarks of this checklist">Reset</button>
+  </div>
+  <nav class="toc" aria-label="Brownfield table of contents">
+    <a href="#brownfield-step-0">Step 0 - security boundaries BEFORE the first session</a>
+    <a href="#brownfield-step-1">Step 1 - exploration session: the agent writes an AGENTS.md draft</a>
+    <a href="#brownfield-step-2">Step 2 - retro ADRs for 3-5 key decisions</a>
+    <a href="#brownfield-step-3">Step 3 - the state of tests: establish where you stand</a>
+    <a href="#brownfield-step-4">Step 4 - a researcher sub-agent for mapping</a>
+    <a href="#brownfield-step-5">Step 5 - MCP where the company already has data</a>
+    <a href="#brownfield-step-6">Step 6 - first changes: plan mode only + small PRs</a>
+    <a href="#brownfield-step-7">Step 7 - nested AGENTS.md for areas with different rules</a>
+    <a href="#brownfield-step-8">Step 8 - automating quality gates</a>
+    <a href="#brownfield-step-9">Step 9 - skills from the team's repeatable procedures</a>
+    <a href="#brownfield-step-10">Step 10 - rhythm and hygiene</a>
+    <a href="#brownfield-minimal">Minimal first day (the "I have no time" version)</a>
+  </nav>
+
+  <div class="card">
+    <p>The order of steps for bringing agents (Claude Code, OpenCode - with cloud or self-hosted models) into existing code. The condensed version explaining "what goes where": <a href="#harness">harness-checklist.md</a>.</p>
+    <p>The difference vs greenfield: here the agent does NOT know the decisions that shaped the code, and the code is full of surprises. That is why the order is reversed: <strong>boundaries and exploration first, changes only afterwards</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-0">Step 0 - security boundaries BEFORE the first session</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s0-0"><span>A denylist from day 1: production CLIs, destructive commands, database migrations, directories with secrets (old code = more surprises than new)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s0-1"><span>Claude Code: <code>permissions</code> in <code>.claude/settings.json</code>; OpenCode: <code>"permission"</code> in <code>opencode.json</code> (<code>"allow"</code>/<code>"ask"</code>/<code>"deny"</code> for <code>edit</code>, <code>bash</code>, <code>webfetch</code>)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s0-2"><span>Check the repo for secrets lying around (<code>.env</code> in git? tokens in config?); if yes - remove/rotate them BEFORE the agent starts reading files</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s0-3"><span><code>.env.example</code> instead of real values; secrets go into environment variables</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s0-4"><span>Make sure there is a backup/starting branch - the agent needs a point to return to (<code>git switch -c agents-onboarding</code>)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-1">Step 1 - exploration session: the agent writes an AGENTS.md draft</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s1-0"><span>Ask the agent to explore the repo and WRITE an AGENTS.md draft: build/test/lint commands (have it RUN them and confirm they work), directory structure, conventions it sees in the code</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s1-1"><span>YOU verify every line - the agent guesses from the code, and the code can be unrepresentative (old patterns, dead directories)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s1-2"><span>Also write down what the agent will NOT infer from the code: a strange environment, "we do not touch that directory, because...", dependencies on other systems</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s1-3"><span>Claude Code: <code>CLAUDE.md</code> = one line, <code>@AGENTS.md</code>; OpenCode: reads <code>AGENTS.md</code> natively</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s1-4"><span>Target: 30-60 lines; do not transcribe all tribal knowledge at once - add pieces as the agent stumbles</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-2">Step 2 - retro ADRs for 3-5 key decisions</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s2-0"><span>From <code>git log</code>, comments and a team interview, reconstruct the decisions that shaped the architecture ("why a monolith", "why this database", "why a custom framework for X")</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s2-1"><span>Format: context -> decision -> consequences -> rejected alternatives; one ADR = one decision, in <code>docs/ADR/</code></span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s2-2"><span>Without this, an agent in good faith will "fix" deliberate decisions - and will do it convincingly</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s2-3"><span>Add further ADRs as you discover more unwritten decisions during work</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-3">Step 3 - the state of tests: establish where you stand</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s3-0"><span>Run the existing tests; write down in AGENTS.md how to run them and what to expect (which are flaky, which are slow)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s3-1"><span>No tests in the area you are about to change? Characterization tests first (describing the CURRENT behavior, even if odd) - only then changes</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s3-2"><span>The definition of "done" in AGENTS.md: what must be green before a commit</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s3-3"><span>Tests passing != the application works: also write down how to start the application and how to tell it is alive</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-4">Step 4 - a researcher sub-agent for mapping</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s4-0"><span>Before changing a module, send a researcher sub-agent (read-only role) to map the dependencies and return a report - its "dirty" context (dozens of files read) does not pollute your session</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s4-1"><span>Claude Code: <code>.claude/agents/researcher.md</code> (no edit rights); OpenCode: <code>.opencode/agents/researcher.md</code> (<code>mode: subagent</code>, invoked as <code>@researcher</code>)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s4-2"><span>Conclusions from reports: durable -> AGENTS.md or docs, one-off -> the plan</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-5">Step 5 - MCP where the company already has data</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s5-0"><span>Company integrations: Jira/Confluence (Atlassian MCP), GitLab/Bitbucket - the agent reads tickets and history instead of guessing</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s5-1"><span>A documentation server (e.g. Context7) for the libraries the project stands on</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s5-2"><span>Heavy/rare servers <code>"enabled": false</code>, enabled on demand</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s5-3"><span>Claude Code: <code>.mcp.json</code>; OpenCode: <code>"mcp"</code> in <code>opencode.json</code> (syntax differences: harness-checklist section 9)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-6">Step 6 - first changes: plan mode only + small PRs</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s6-0"><span>Every change starts with a plan: steps, files, tests, checkpoints; edits only after you accept the plan</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s6-1"><span>Small PRs (one topic), frequent commits, easy rollback</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s6-2"><span>The legacy rule: refactoring and a behavior change NEVER in one commit</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s6-3"><span>After the task: decisions -> ADR, new rules -> AGENTS.md, a repeatable procedure -> a skill, delete the plan</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-7">Step 7 - nested AGENTS.md for areas with different rules</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s7-0"><span>Modules with their own conventions (old frontend vs new, another language, other standards) get their own <code>AGENTS.md</code> in the subdirectory - the agent reads it only when working there (natural lazy loading)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s7-1"><span>The main AGENTS.md stays short and universal (~150 lines max)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-8">Step 8 - automating quality gates</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s8-0"><span>Lint/format after every edit; fast tests before a commit</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s8-1"><span>Blocks on sensitive files and generated directories</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s8-2"><span>Claude Code: <code>hooks</code> in <code>settings.json</code>; OpenCode: plugins</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s8-3"><span>In legacy, hooks matter more than in greenfield: an automatic gate catches a regression that a markdown instruction "forgets"</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-9">Step 9 - skills from the team's repeatable procedures</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s9-0"><span>Procedures the team has repeated for years ("how we add an endpoint", "how we release", "how we debug X") - write them up as skills; this doubles as onboarding for people and for agents</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s9-1"><span>Skills: <code>.claude/skills/</code> or <code>.agents/skills/</code> - OpenCode reads both plus its own <code>.opencode/skills/</code> (one skill works in both tools)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s9-2"><span>OpenCode additionally: simple prompt templates as custom commands (<code>.opencode/commands/*.md</code>, variables <code>$ARGUMENTS</code>, <code>$1..$n</code>)</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s9-3"><span>The signal: the third time you explain the same thing to the agent -> a skill</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-step-10">Step 10 - rhythm and hygiene</h2>
+    <ul class="task-list">
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s10-0"><span>New task = a fresh session; do not drag one context across many topics</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s10-1"><span>Once a week: review AGENTS.md (growing? split it out), delete dead plans, add the missing ADRs</span></label></li>
+      <li class="task"><label><input type="checkbox" data-id="brownfield-s10-2"><span>Measure the effect: has the agent stopped asking the same questions? Do PRs pass review without comments about conventions? That is the test of harness quality</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 id="brownfield-minimal">Minimal first day (the "I have no time" version)</h2>
+    <ol>
+      <li>Step 0 (denylist + check secrets + starting branch)</li>
+      <li>Step 1 (exploration session -> AGENTS.md draft, you verify)</li>
+      <li>Step 6 (first change via plan mode, a small PR)</li>
+    </ol>
+    <p>Do the retro ADRs (Step 2) in the first week - it is the cheapest insurance against "the agent fixed our architecture".</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    Łukasz Matuszewski - <a href="https://devpowers.com" target="_blank" rel="noopener">devpowers.com</a><br>
+    <a href="#" target="_blank" rel="noopener">Example course repository</a>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+  var THEME_KEY = 'theme';
+  var CHECK_KEY = 'cl-';
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      document.body.classList.add('light');
+    } else {
+      document.body.classList.remove('light');
+    }
+  }
+
+  function toggleTheme() {
+    var isLight = document.body.classList.contains('light');
+    var next = isLight ? 'dark' : 'light';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+    updateToggleIcon();
+  }
+
+  function updateToggleIcon() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var isLight = document.body.classList.contains('light');
+    btn.textContent = isLight ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+
+  function initTheme() {
+    var theme = localStorage.getItem(THEME_KEY);
+    if (!theme) {
+      theme = 'dark';
+    }
+    applyTheme(theme);
+    updateToggleIcon();
+  }
+
+  var currentTab = 'harness';
+
+  function showTab(tab) {
+    currentTab = tab;
+    var panes = document.querySelectorAll('.tab-pane');
+    for (var i = 0; i < panes.length; i++) {
+      panes[i].classList.remove('active');
+    }
+    var pane = document.getElementById('pane-' + tab);
+    if (pane) pane.classList.add('active');
+
+    var buttons = document.querySelectorAll('.tab-btn');
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].classList.toggle('active', buttons[j].dataset.tab === tab);
+    }
+    if (location.hash !== '#' + tab) {
+      history.replaceState(null, '', '#' + tab);
+    }
+  }
+
+  function initTabs() {
+    var buttons = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      (function(btn) {
+        btn.addEventListener('click', function() {
+          var t = btn.dataset.tab;
+          showTab(t);
+        });
+      })(buttons[i]);
+    }
+
+    function fromHash() {
+      var h = location.hash.replace('#', '');
+      if (h === 'harness' || h === 'greenfield' || h === 'brownfield') {
+        showTab(h);
+      } else {
+        showTab('harness');
+      }
+    }
+    window.addEventListener('hashchange', fromHash);
+
+    if (location.hash) {
+      fromHash();
+    } else {
+      showTab('harness');
+      history.replaceState(null, '', '#harness');
+    }
+  }
+
+  function getTabForId(id) {
+    if (id.indexOf('harness-') === 0) return 'harness';
+    if (id.indexOf('greenfield-') === 0) return 'greenfield';
+    if (id.indexOf('brownfield-') === 0) return 'brownfield';
+    return null;
+  }
+
+  function updateProgress(tab) {
+    var pane = document.getElementById('pane-' + tab);
+    if (!pane) return;
+    var cbs = pane.querySelectorAll('input[type="checkbox"][data-id]');
+    var total = cbs.length;
+    var checked = 0;
+    for (var i = 0; i < cbs.length; i++) {
+      if (cbs[i].checked) checked++;
+    }
+    var badges = document.querySelectorAll('.progress-badge[data-for="' + tab + '"]');
+    for (var b = 0; b < badges.length; b++) {
+      badges[b].textContent = checked + '/' + total;
+    }
+  }
+
+  function updateAllProgress() {
+    updateProgress('harness');
+    updateProgress('greenfield');
+    updateProgress('brownfield');
+  }
+
+  function restoreCheckboxes() {
+    var cbs = document.querySelectorAll('input[type="checkbox"][data-id]');
+    for (var i = 0; i < cbs.length; i++) {
+      (function(cb) {
+        var id = cb.dataset.id;
+        var saved = localStorage.getItem(CHECK_KEY + id);
+        if (saved === '1') {
+          cb.checked = true;
+          var li = cb.closest('li.task');
+          if (li) li.classList.add('done');
+        }
+        cb.addEventListener('change', function() {
+          var checked = cb.checked;
+          localStorage.setItem(CHECK_KEY + id, checked ? '1' : '0');
+          var li = cb.closest('li.task');
+          if (li) li.classList.toggle('done', checked);
+          var tab = getTabForId(id);
+          if (tab) updateProgress(tab);
+        });
+      })(cbs[i]);
+    }
+  }
+
+  function initResets() {
+    var resets = document.querySelectorAll('.reset-btn');
+    for (var i = 0; i < resets.length; i++) {
+      (function(btn) {
+        var tab = btn.dataset.reset;
+        btn.addEventListener('click', function() {
+          if (!confirm('Reset all checkmarks for this checklist?')) return;
+          var pane = document.getElementById('pane-' + tab);
+          if (!pane) return;
+          var cbs = pane.querySelectorAll('input[type="checkbox"][data-id]');
+          for (var k = 0; k < cbs.length; k++) {
+            cbs[k].checked = false;
+            localStorage.setItem(CHECK_KEY + cbs[k].dataset.id, '0');
+            var li = cbs[k].closest('li.task');
+            if (li) li.classList.remove('done');
+          }
+          updateProgress(tab);
+        });
+      })(resets[i]);
+    }
+  }
+
+  function initCheckboxes() {
+    restoreCheckboxes();
+    updateAllProgress();
+    initResets();
+  }
+
+  function initKeyboard() {
+    document.addEventListener('keydown', function(e) {
+      var k = e.key;
+      var t = e.target;
+      if ((k === 'd' || k === 'D') && !(t && t.matches && t.matches('input, textarea, select'))) {
+        e.preventDefault();
+        toggleTheme();
+      }
+    });
+  }
+
+  function init() {
+    initTheme();
+    initTabs();
+    initCheckboxes();
+    initKeyboard();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
