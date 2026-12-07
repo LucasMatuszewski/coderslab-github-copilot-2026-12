@@ -1,14 +1,14 @@
-# COURSE-NAME (COURSE-ORGANIZER)
+# Zaawansowana praca z GitHub Copilot (Coders Lab)
 
-**Course materials: [devpowers.com/szkolenia/COURSE-SITE](https://devpowers.com/szkolenia/COURSE-SITE/)**
+**Course materials: [devpowers.com/szkolenia/coderslab/github-copilot-2026-12](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/)**
 
-- [Scope and all materials](https://devpowers.com/szkolenia/COURSE-SITE/index.html#decks)
-- [Slides](https://devpowers.com/szkolenia/COURSE-SITE/index.html#decks)
-- [Prompt library](https://devpowers.com/szkolenia/COURSE-SITE/prompts.html) · [Exercises](https://devpowers.com/szkolenia/COURSE-SITE/exercises.html) · [Checklists](https://devpowers.com/szkolenia/COURSE-SITE/checklists.html) · [AI glossary](https://devpowers.com/szkolenia/COURSE-SITE/ai-glossary.html)
-- [Pre-course survey results](https://devpowers.com/szkolenia/COURSE-SITE/pre-course-report.html) · [Answers to questions from the course](https://devpowers.com/szkolenia/COURSE-SITE/questions.html) (updated after every day)
+- [Scope and all materials](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/index.html#prezentacje)
+- [Slides](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/index.html#prezentacje)
+- [Prompt library](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/prompty.html) · [Exercises](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/cwiczenia.html) · [Checklists](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/checklisty.html) · [AI glossary](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/slownik-ai.html)
+- [Pre-course survey results](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/raport-przed.html) · [Answers to questions from the course](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/pytania.html) (updated after every day)
 
 
-This is the participant repository for the COURSE-ORGANIZER training (COURSE-DATES, online, COURSE-HOURS). Breaks at COURSE-BREAKS. Over the course of the training (COURSE-DURATION) we walk through a complete software development cycle with AI agents: from the idea and requirements (PRD), through architectural decisions (ADR), planning, implementation and tests, to code review, security and CI/CD.
+This is the participant repository for the Coders Lab training (7 grudnia 2026, online, 13:00-17:00). Breaks at 15:00-15:15. Over the course of the training (4 godziny) we walk through a complete software development cycle with AI agents: from the idea and requirements (PRD), through architectural decisions (ADR), planning, implementation and tests, to code review, security and CI/CD.
 
 The workshop's primary agent is **OpenAI Codex CLI**, and we show the same concepts in **Claude Code** and **GitHub Copilot** as well. You can work in your own stack (e.g. C# / .NET, Java, Python); the trainer's example is built in TypeScript.
 
@@ -16,18 +16,18 @@ The group's main project is an application for handling electronics returns and 
 
 ## Getting started on Windows
 
-Create [your own fork on GitHub](https://github.com/COURSE-REPO-OWNER/COURSE-REPO/fork). In your fork, click **Code**, choose **HTTPS** and copy the URL. If the course does not use forks, use the course repository URL instead. Open PowerShell in the directory where you want to keep the project, and run one command at a time:
+Create [your own fork on GitHub](https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12/fork). In your fork, click **Code**, choose **HTTPS** and copy the URL. If the course does not use forks, use the course repository URL instead. Open PowerShell in the directory where you want to keep the project, and run one command at a time:
 
 ```powershell
 $forkUrl = Read-Host "Paste your fork's HTTPS URL"
 ```
 
 ```powershell
-git clone $forkUrl COURSE-REPO
+git clone $forkUrl coderslab-github-copilot-2026-12
 ```
 
 ```powershell
-Set-Location COURSE-REPO
+Set-Location coderslab-github-copilot-2026-12
 ```
 
 ```powershell

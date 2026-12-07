@@ -1,11 +1,11 @@
 # Fork, Pull Request, and Responding to Code Review
 
-Verified November 5, 2026 on a course using participant forks. Optional material for GitHub-based courses; `COURSE-REPO-OWNER/COURSE-REPO` is the course repository (upstream). Exercise: push your app to your own fork, open a PR against the trainer's repo, read the review, verify the findings, fix the code, and post one consolidated response. We do not merge different participant apps into a shared `main`.
+Verified November 5, 2026 on a course using participant forks. Optional material for GitHub-based courses; `LucasMatuszewski/coderslab-github-copilot-2026-12` is the course repository (upstream). Exercise: push your app to your own fork, open a PR against the trainer's repo, read the review, verify the findings, fix the code, and post one consolidated response. We do not merge different participant apps into a shared `main`.
 
 ## Two repositories and two permission scopes
 
 - **Head:** Your branch in your fork. You commit fixes and push here.
-- **Base:** `COURSE-REPO-OWNER/COURSE-REPO:main`. The PR number, comments, reviews, and threads live here.
+- **Base:** `LucasMatuszewski/coderslab-github-copilot-2026-12:main`. The PR number, comments, reviews, and threads live here.
 
 A fine-grained PAT scoped only to your fork does not grant permission to open PRs or post comments on the trainer's repo. Public read access does not grant write access through that token. A fine-grained token has a single resource owner and an explicit repo selection; you cannot simply add a second personal owner to the same scope.
 
@@ -24,7 +24,7 @@ After pushing your branch, choose **Contribute / Open pull request** or **Compar
 Creating a PR via API/CLI requires separate authentication with permissions on the base repo. The command below is for that intentionally configured setup; **it is not a workaround for a fork-scoped token**:
 
 ```bash
-gh pr create --repo COURSE-REPO-OWNER/COURSE-REPO --base main --head STUDENT_LOGIN:exercise-branch --title 'Exercise: concrete change' --body-file pr-body.md
+gh pr create --repo LucasMatuszewski/coderslab-github-copilot-2026-12 --base main --head STUDENT_LOGIN:exercise-branch --title 'Exercise: concrete change' --body-file pr-body.md
 ```
 
 Replace the placeholders. `gh pr create --dry-run` is not a safe test for read-only permissions: `--help` warns that it can still push.
@@ -66,9 +66,9 @@ For fork PRs, never run untrusted code with access to base-repo secrets. Do not 
 `gh pr view --comments` is not enough: collect review summaries, inline comments and replies, conversation comments, thread resolution state, and checks on the current commit.
 
 ```bash
-gh api --paginate repos/COURSE-REPO-OWNER/COURSE-REPO/pulls/PR_NUMBER/reviews
-gh api --paginate repos/COURSE-REPO-OWNER/COURSE-REPO/pulls/PR_NUMBER/comments
-gh api --paginate repos/COURSE-REPO-OWNER/COURSE-REPO/issues/PR_NUMBER/comments
+gh api --paginate repos/LucasMatuszewski/coderslab-github-copilot-2026-12/pulls/PR_NUMBER/reviews
+gh api --paginate repos/LucasMatuszewski/coderslab-github-copilot-2026-12/pulls/PR_NUMBER/comments
+gh api --paginate repos/LucasMatuszewski/coderslab-github-copilot-2026-12/issues/PR_NUMBER/comments
 ```
 
 Replace `PR_NUMBER`. Check resolved/unresolved threads in **Files changed** or via GraphQL `reviewThreads.isResolved`. Read scripts (PR number, optional `OWNER/REPO`): [Bash](../agent-configs/github-review/read-review.sh), [PowerShell](../agent-configs/github-review/read-review.ps1). These are read-only checks, not upstream write tests. If your credential cannot even read the public page, use the browser or unauthenticated public REST - do not widen token scope automatically.
