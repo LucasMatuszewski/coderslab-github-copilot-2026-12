@@ -1,5 +1,12 @@
 # Zaawansowana praca z GitHub Copilot (Coders Lab)
 
+## Aktualizacja (9.12.2026): transkrypcja i podsumowanie sesji z 7.12
+
+Dodaliśmy materiały z naszej sesji z 7 grudnia:
+
+- [Transkrypcja sesji](course-materials/session-notes/2026-12-07-sesja-PL/transkrypcja-sesji-2026-12-07.md) - pełny zapis z godzinami, imiona uczestników usunięte.
+- [Podsumowanie sesji](course-materials/session-notes/2026-12-07-sesja-PL/podsumowanie-sesji-2026-12-07.md) - co omówiliśmy, sprostowania i uzupełnienia, GitHub vs Azure DevOps oraz ćwiczenia do samodzielnego wykonania.
+
 **Materiały szkoleniowe: [devpowers.com/szkolenia/coderslab/github-copilot-2026-12](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/)**
 
 - [Zakres i wszystkie materiały](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/index.html#prezentacje)
