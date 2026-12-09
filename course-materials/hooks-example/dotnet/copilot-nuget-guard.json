@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "node .github/hooks/nuget-guard.mjs",
+        "powershell": "node .github/hooks/nuget-guard.mjs",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
