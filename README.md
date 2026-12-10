@@ -1,5 +1,11 @@
 # Zaawansowana praca z GitHub Copilot (Coders Lab)
 
+## Aktualizacja (10.12.2026): nowe slajdy o długim kontekście i modelach lokalnych
+
+- [Context rot (animacja)](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/Prezentacja_01b_Jak_dzialaja_LLM.html#11): jak jakość spada wraz z długością kontekstu, z aktualnymi wynikami GPT-5.6 Sol, Claude Opus 5 i Gemini 3.7 Flash, i dlaczego lepiej cofać niż poprawiać.
+- [1M tokenów: większe okno, słabsza uwaga](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/Prezentacja_01b_Jak_dzialaja_LLM.html#12) oraz [7 zasad pracy z agentem](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/Prezentacja_01b_Jak_dzialaja_LLM.html#14).
+- [Najwyższa jakość czy model lokalny?](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/Prezentacja_02_Podstawy_AI.html#12): poprawione dane o sprzęcie i zmierzone wyniki M5 Max dla Qwen4-35B-A3B.
+
 ## Aktualizacja (9.12.2026): transkrypcja i podsumowanie sesji z 7.12
 
 Dodaliśmy materiały z naszej sesji z 7 grudnia:
