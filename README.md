@@ -4,7 +4,7 @@
 
 - [Context rot (animacja)](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/Prezentacja_01b_Jak_dzialaja_LLM.html#11): jak jakość spada wraz z długością kontekstu, z aktualnymi wynikami GPT-5.6 Sol, Claude Opus 5 i Gemini 3.7 Flash, i dlaczego lepiej cofać niż poprawiać.
 - [1M tokenów: większe okno, słabsza uwaga](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/Prezentacja_01b_Jak_dzialaja_LLM.html#12) oraz [7 zasad pracy z agentem](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/Prezentacja_01b_Jak_dzialaja_LLM.html#14).
-- [Najwyższa jakość czy model lokalny?](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/Prezentacja_02_Podstawy_AI.html#12): poprawione dane o sprzęcie i zmierzone wyniki M5 Max dla Qwen4-35B-A3B.
+- [Modele lokalne (prezentacja opcjonalna)](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/Prezentacja_02b_Modele_lokalne.html): co zmieści się w pamięci, sprzęt i szybkość ze zmierzonymi wynikami M5 Max, jakość 4 vs 8 bitów i wielu agentów naraz.
 
 ## Aktualizacja (9.12.2026): transkrypcja i podsumowanie sesji z 7.12
 
